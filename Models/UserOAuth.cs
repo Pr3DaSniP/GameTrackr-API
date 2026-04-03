@@ -7,6 +7,6 @@ public class UserOAuth
     public string Provider { get; set; } = null!;
     public string ProviderUserId { get; set; } = null!;
 
-    // Navigation property — EF Core fait la jointure automatiquement
+    // Navigation property
     public User User { get; set; } = null!;
 }

@@ -56,7 +56,7 @@ public class GamesController(AppDbContext db) : ControllerBase
             .FirstOrDefaultAsync(g => g.IgdbId == request.IgdbId);
 
         if (existing is not null)
-            return Conflict("Ce jeu existe déjà.");
+            return Conflict("A game with the same IGDB ID already exists.");
 
         var game = new Game
         {

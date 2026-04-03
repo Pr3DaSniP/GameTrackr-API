@@ -1,6 +1,6 @@
 @API_HostAddress = https://localhost:7197
 
-### Ajouter un jeu
+### Add a new game
 POST {{API_HostAddress}}/games
 Content-Type: application/json
 
@@ -11,8 +11,8 @@ Content-Type: application/json
   "releasedAt": "2017-03-03"
 }
 
-### Récupérer tous les jeux
+### Get all games
 GET {{API_HostAddress}}/games
 
-### Récupérer un jeu par ID (remplace l'ID après le premier POST)
-GET {{API_HostAddress}}/games/00000000-0000-0000-0000-000000000000
+### Get a specific game by ID
+GET {{API_HostAddress}}/games/12fa78a1-8f82-429a-895c-b4da2bf20d70
