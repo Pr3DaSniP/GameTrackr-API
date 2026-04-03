@@ -1,3 +1,18 @@
-@GameTrackr.API_HostAddress = http://localhost:5246
+@API_HostAddress = http://localhost:5246
 
-###
+### Ajouter un jeu
+POST {{API_HostAddress}}/games
+Content-Type: application/json
+
+{
+  "igdbId": 1020,
+  "title": "The Legend of Zelda: Breath of the Wild",
+  "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p2d.jpg",
+  "releasedAt": "2017-03-03"
+}
+
+### Récupérer tous les jeux
+GET {{API_HostAddress}}/games
+
+### Récupérer un jeu par ID (remplace l'ID après le premier POST)
+GET {{API_HostAddress}}/games/00000000-0000-0000-0000-000000000000
