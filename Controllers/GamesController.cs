@@ -3,11 +3,13 @@ using GameTrackr.API.Models;
 using GameTrackr.API.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Authorization;
 
 namespace GameTrackr.API.Controllers;
 
 [ApiController]
 [Route("[controller]")]
+[Authorize]
 public class GamesController(AppDbContext db) : ControllerBase
 {
     // GET /games

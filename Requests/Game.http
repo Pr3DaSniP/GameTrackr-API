@@ -1,0 +1,18 @@
+### Get all games
+GET {{host}}/games
+Authorization: Bearer {{token}}
+
+### Get all games (unauthorized test)
+GET {{host}}/games
+
+### Add a game
+POST {{host}}/games
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "igdbId": 1020,
+  "title": "The Legend of Zelda: Breath of the Wild",
+  "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p2d.jpg",
+  "releasedAt": "2017-03-03"
+}
