@@ -1,4 +1,4 @@
-@API_HostAddress = http://localhost:5246
+@API_HostAddress = https://localhost:7197
 
 ### Ajouter un jeu
 POST {{API_HostAddress}}/games
