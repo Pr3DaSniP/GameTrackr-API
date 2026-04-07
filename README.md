@@ -10,8 +10,8 @@
 1. Clone the repository:
 
    ```
-   git clone <repository-url>
-   cd GameTrackr/GameTrackr.API
+   git clone https://github.com/Pr3DaSniP/GameTrackr-API.git
+   cd GameTrackr.API
    ```
 
 2. Restore dependencies:
