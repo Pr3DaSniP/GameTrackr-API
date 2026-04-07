@@ -34,3 +34,42 @@ Content-Type: application/json
   "email": "nobody@example.com",
   "password": "Password123!"
 }
+
+### Register - invalid email
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "notanemail",
+  "username": "testuser",
+  "password": "Password123!"
+}
+
+### Register - username with spaces
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test2@example.com",
+  "username": "invalid username",
+  "password": "Password123!"
+}
+
+### Register - weak password
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test2@example.com",
+  "username": "validuser",
+  "password": "weak"
+}
+
+### Login - empty password
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": ""
+}

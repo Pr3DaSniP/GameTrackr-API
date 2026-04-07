@@ -1,3 +1,4 @@
+using FluentValidation;
 using GameTrackr.API.Data;
 using GameTrackr.API.DTOs;
 using GameTrackr.API.Models;
@@ -9,12 +10,20 @@ namespace GameTrackr.API.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class AuthController(AppDbContext db, TokenService tokenService) : ControllerBase
+public class AuthController(
+    AppDbContext db, 
+    TokenService tokenService,
+    IValidator<RegisterRequest> registerValidator,
+    IValidator<LoginRequest> loginValidator) : ControllerBase
 {
     // POST /auth/register
     [HttpPost("register")]
     public async Task<ActionResult<AuthResponse>> Register(RegisterRequest request)
     {
+        var validation = await registerValidator.ValidateAsync(request);
+        if (!validation.IsValid)
+            return BadRequest(validation.Errors.Select(e => e.ErrorMessage));
+
         var emailExists = await db.Users
             .AnyAsync(u => u.Email == request.Email.ToLower());
 
@@ -48,6 +57,10 @@ public class AuthController(AppDbContext db, TokenService tokenService) : Contro
     [HttpPost("login")]
     public async Task<ActionResult<AuthResponse>> Login(LoginRequest request)
     {
+        var validation = await loginValidator.ValidateAsync(request);
+        if (!validation.IsValid)
+            return BadRequest(validation.Errors.Select(e => e.ErrorMessage));
+
         var user = await db.Users
             .FirstOrDefaultAsync(u => u.Email == request.Email.ToLower());
 

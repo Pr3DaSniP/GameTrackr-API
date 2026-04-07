@@ -25,22 +25,3 @@ public class AddGameRequestValidator : AbstractValidator<AddGameRequest>
             .When(x => x.CoverUrl is not null);
     }
 }
-
-public class UpdateGameRequestValidator : AbstractValidator<UpdateGameRequest>
-{
-    public UpdateGameRequestValidator()
-    {
-        RuleFor(x => x.Title)
-            .NotEmpty()
-            .WithMessage("Title is required.")
-            .MaximumLength(255)
-            .WithMessage("Title must not exceed 255 characters.");
-
-        RuleFor(x => x.CoverUrl)
-            .MaximumLength(500)
-            .WithMessage("CoverUrl must not exceed 500 characters.")
-            .Must(url => url is null || Uri.TryCreate(url, UriKind.Absolute, out _))
-            .WithMessage("CoverUrl must be a valid URL.")
-            .When(x => x.CoverUrl is not null);
-    }
-}

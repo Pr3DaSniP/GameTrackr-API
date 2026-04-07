@@ -16,10 +16,6 @@ Authorization: Bearer {{token}}
 ### Get a game by ID (unauthorized test)
 GET {{host}}/games/12fa78a1-8f82-429a-895c-b4da2bf20d70
 
-### Delete a game
-DELETE {{host}}/games/12fa78a1-8f82-429a-895c-b4da2bf20d70
-Authorization: Bearer {{token}}
-
 ### Add a game
 POST {{host}}/games
 Content-Type: application/json
@@ -30,4 +26,52 @@ Authorization: Bearer {{token}}
   "title": "The Legend of Zelda: Breath of the Wild",
   "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p2d.jpg",
   "releasedAt": "2017-03-03"
+}
+
+### Add a game - invalid IgdbId
+POST {{host}}/games
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "igdbId": -1,
+  "title": "Test Game",
+  "coverUrl": null,
+  "releasedAt": null
+}
+
+### Add a game - empty title
+POST {{host}}/games
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "igdbId": 999,
+  "title": "",
+  "coverUrl": null,
+  "releasedAt": null
+}
+
+### Add a game - invalid cover URL
+POST {{host}}/games
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "igdbId": 999,
+  "title": "Test Game",
+  "coverUrl": "not-a-url",
+  "releasedAt": null
+}
+
+### Add a game - future release date
+POST {{host}}/games
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "igdbId": 999,
+  "title": "Test Game",
+  "coverUrl": null,
+  "releasedAt": "2099-01-01"
 }

@@ -13,8 +13,7 @@ namespace GameTrackr.API.Controllers;
 [Authorize]
 public class GamesController(
     AppDbContext db,
-    IValidator<AddGameRequest> addValidator,
-    IValidator<UpdateGameRequest> updateValidator) : ControllerBase
+    IValidator<AddGameRequest> addValidator) : ControllerBase
 {
     // GET /games
     [HttpGet]
@@ -91,46 +90,4 @@ public class GamesController(
         return CreatedAtAction(nameof(GetById), new { id = game.Id }, dto);
     }
 
-    // PUT /games/{id}
-    [HttpPut("{id}")]
-    public async Task<ActionResult<GameDto>> Update(Guid id, UpdateGameRequest request)
-    {
-        var validation = await updateValidator.ValidateAsync(request);
-        if (!validation.IsValid)
-            return BadRequest(validation.Errors.Select(e => e.ErrorMessage));
-
-        var game = await db.Games.FindAsync(id);
-        if (game is null)
-            return NotFound();
-
-        game.Title = request.Title;
-        game.CoverUrl = request.CoverUrl;
-        game.ReleasedAt = request.ReleasedAt;
-
-        await db.SaveChangesAsync();
-
-        var dto = new GameDto(
-            game.Id, 
-            game.IgdbId, 
-            game.Title, 
-            game.CoverUrl, 
-            game.ReleasedAt
-        );
-
-        return Ok(dto);
-    }
-
-    // DELETE /games/{id}
-    [HttpDelete("{id}")]
-    public async Task<ActionResult> Delete(Guid id)
-    {
-        var game = await db.Games.FindAsync(id);
-        if (game is null)
-            return NotFound();
-
-        db.Games.Remove(game);
-        await db.SaveChangesAsync();
-
-        return NoContent();
-    }
 }
