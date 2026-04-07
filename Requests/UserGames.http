@@ -1,3 +1,4 @@
+### Get user library
 GET {{host}}/usergames
 Authorization: Bearer {{token}}
 
@@ -20,7 +21,7 @@ Authorization: Bearer {{token}}
 }
 
 ### Update a game
-PUT {{host}}/usergames/cf780a56-9cc1-4041-9934-b09fd64faa32
+PUT {{host}}/usergames/fceb5fcf-883f-4686-b6d7-478abf44ec66
 Content-Type: application/json
 Authorization: Bearer {{token}}
 

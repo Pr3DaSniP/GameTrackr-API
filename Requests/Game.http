@@ -5,6 +5,21 @@ Authorization: Bearer {{token}}
 ### Get all games (unauthorized test)
 GET {{host}}/games
 
+### Get a game by ID
+GET {{host}}/games/12fa78a1-8f82-429a-895c-b4da2bf20d70
+Authorization: Bearer {{token}}
+
+### Get a game by ID (not found test)
+GET {{host}}/games/00000000-0000-0000-0000-000000000000
+Authorization: Bearer {{token}}
+
+### Get a game by ID (unauthorized test)
+GET {{host}}/games/12fa78a1-8f82-429a-895c-b4da2bf20d70
+
+### Delete a game
+DELETE {{host}}/games/12fa78a1-8f82-429a-895c-b4da2bf20d70
+Authorization: Bearer {{token}}
+
 ### Add a game
 POST {{host}}/games
 Content-Type: application/json

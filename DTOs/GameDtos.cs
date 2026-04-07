@@ -7,6 +7,12 @@ public record AddGameRequest(
     DateTime? ReleasedAt
 );
 
+public record UpdateGameRequest(
+    string Title,
+    string? CoverUrl,
+    DateTime? ReleasedAt
+);
+
 public record GameDto(
     Guid Id,
     int IgdbId,
