@@ -1,0 +1,63 @@
+GET {{host}}/usergames
+Authorization: Bearer {{token}}
+
+### Add a game to library
+POST {{host}}/usergames
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "igdbId": 1020,
+  "title": "The Legend of Zelda: Breath of the Wild",
+  "coverUrl": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3p2d.jpg",
+  "releasedAt": "2017-03-03",
+  "status": "Playing",
+  "rating": null,
+  "playtimeMinutes": 120,
+  "notes": "Amazing open world",
+  "startedAt": "2024-01-01",
+  "completedAt": null
+}
+
+### Update a game
+PUT {{host}}/usergames/cf780a56-9cc1-4041-9934-b09fd64faa32
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "Completed",
+  "rating": 10,
+  "playtimeMinutes": 3600,
+  "notes": "One of the best games ever made",
+  "startedAt": "2024-01-01",
+  "completedAt": "2024-03-15"
+}
+
+### Delete a game
+DELETE {{host}}/usergames/cf780a56-9cc1-4041-9934-b09fd64faa32
+Authorization: Bearer {{token}}
+
+### Add a game - validation test (rating out of range)
+POST {{host}}/usergames
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "igdbId": 999,
+  "title": "Test Game",
+  "status": "Playing",
+  "rating": 15,
+  "playtimeMinutes": -10
+}
+
+### Add a game - no token test
+POST {{host}}/usergames
+Content-Type: application/json
+
+{
+  "igdbId": 1020,
+  "title": "The Legend of Zelda: Breath of the Wild",
+  "status": "Playing",
+  "rating": null,
+  "playtimeMinutes": 0
+}

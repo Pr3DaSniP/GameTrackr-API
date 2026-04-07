@@ -4,6 +4,7 @@ using GameTrackr.API.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using FluentValidation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,7 +13,19 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(opt =>
     opt.UseSqlite("Data Source=gametrackr.db"));
 
+builder.Services.AddControllers()
+    .AddJsonOptions(opt =>
+    {
+        opt.JsonSerializerOptions.Converters.Add(
+            new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<CurrentUserService>();
 builder.Services.AddScoped<TokenService>();
+builder.Services.AddValidatorsFromAssemblyContaining<Program>();
+
+
 
 // JWT
 builder.Services.AddAuthentication(options =>

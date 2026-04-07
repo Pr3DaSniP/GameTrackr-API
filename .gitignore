@@ -488,6 +488,3 @@ $RECYCLE.BIN/
  
 # Secrets locaux"
 appsettings.Development.json
-
-# Local request variables
-Requests/http-client.env.json
