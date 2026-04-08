@@ -52,6 +52,18 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 
+// Add CORS policy
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("GameTrackrPolicy", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:4200")  // Angular dev server
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 
 var app = builder.Build();
 
@@ -65,8 +77,8 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+app.UseCors("GameTrackrPolicy");
 app.UseHttpsRedirection();
-
 app.UseAuthentication();
 app.UseAuthorization();
 
