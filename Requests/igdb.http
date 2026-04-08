@@ -1,0 +1,14 @@
+### Search games
+GET {{host}}/igdb/search?query=zelda
+Authorization: Bearer {{token}}
+
+### Search games - empty query
+GET {{host}}/igdb/search?query=
+Authorization: Bearer {{token}}
+
+### Search games - no token
+GET {{host}}/igdb/search?query=zelda
+
+### Search games - cache test (send twice, second should be faster)
+GET {{host}}/igdb/search?query=mario
+Authorization: Bearer {{token}}

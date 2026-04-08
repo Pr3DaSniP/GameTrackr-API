@@ -24,7 +24,9 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<CurrentUserService>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddValidatorsFromAssemblyContaining<Program>();
-
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpClient();
+builder.Services.AddScoped<IgdbService>();
 
 
 // JWT
