@@ -29,8 +29,8 @@ public class AddUserGameRequestValidator : AbstractValidator<AddUserGameRequest>
             .WithMessage("Invalid status value.");
 
         RuleFor(x => x.Rating)
-            .InclusiveBetween(1, 10)
-            .WithMessage("Rating must be between 1 and 10.")
+            .InclusiveBetween(0, 10)
+            .WithMessage("Rating must be between 0 and 10.")
             .When(x => x.Rating is not null);
 
         RuleFor(x => x.PlaytimeMinutes)
@@ -58,8 +58,8 @@ public class UpdateUserGameRequestValidator : AbstractValidator<UpdateUserGameRe
             .WithMessage("Invalid status value.");
 
         RuleFor(x => x.Rating)
-            .InclusiveBetween(1, 10)
-            .WithMessage("Rating must be between 1 and 10.")
+            .InclusiveBetween(0, 10)
+            .WithMessage("Rating must be between 0 and 10.")
             .When(x => x.Rating is not null);
 
         RuleFor(x => x.PlaytimeMinutes)
