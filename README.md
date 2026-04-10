@@ -11,7 +11,6 @@
 
    ```
    git clone https://github.com/Pr3DaSniP/GameTrackr-API.git
-   cd GameTrackr.API
    ```
 
 2. Restore dependencies:
