@@ -1,0 +1,15 @@
+{
+  "Jwt": {
+    "Secret": "generate-a-random-key-minimum-32-characters",
+    "Issuer": "GameTrackr.API",
+    "Audience": "GameTrackr.Client",
+    "ExpirationDays": 7
+  },
+  "ConnectionStrings": {
+    "Default": "Data Source=gametracker.db"
+  },
+  "Igdb": {
+    "ClientId": "your-twitch-client-id",
+    "ClientSecret": "your-twitch-client-secret"
+  }
+}
