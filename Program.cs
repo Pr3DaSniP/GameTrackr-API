@@ -48,6 +48,19 @@ builder.Services.AddAuthentication(options =>
             Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Secret"]!)),
         ClockSkew = TimeSpan.Zero
     };
+
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var token = context.Request.Cookies["auth_token"];
+            if (!string.IsNullOrEmpty(token))
+            {
+                context.Token = token;
+            }
+            return Task.CompletedTask;
+        }
+    };
 });
 builder.Services.AddAuthorization();
 builder.Services.AddControllers();
@@ -58,9 +71,10 @@ builder.Services.AddCors(options =>
     options.AddPolicy("GameTrackrPolicy", policy =>
     {
         policy
-            .WithOrigins("http://localhost:4200")  // Angular dev server
+            .WithOrigins("https://localhost:4200")  // Angular dev server
             .AllowAnyHeader()
-            .AllowAnyMethod();
+            .AllowAnyMethod()
+            .AllowCredentials();
     });
 });
 

@@ -13,6 +13,7 @@ namespace GameTrackr.API.Controllers;
 public class AuthController(
     AppDbContext db, 
     TokenService tokenService,
+    IConfiguration _config,
     IValidator<RegisterRequest> registerValidator,
     IValidator<LoginRequest> loginValidator) : ControllerBase
 {
@@ -50,7 +51,16 @@ public class AuthController(
 
         var token = tokenService.GenerateToken(user);
 
-        return Ok(new AuthResponse(user.Id, user.Username, user.Email, token));
+        Response.Cookies.Append("auth_token", token, new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Strict,
+            Expires = DateTimeOffset.UtcNow.AddDays(
+                double.Parse(_config["Jwt:ExpirationDays"]!))
+        });
+
+        return Ok(new { userId = user.Id, username = user.Username, email = user.Email });
     }
 
     // POST /auth/login
@@ -69,6 +79,23 @@ public class AuthController(
 
         var token = tokenService.GenerateToken(user);
 
-        return Ok(new AuthResponse(user.Id, user.Username, user.Email, token));
+        Response.Cookies.Append("auth_token", token, new CookieOptions
+        {
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Strict,
+            Expires = DateTimeOffset.UtcNow.AddDays(
+                double.Parse(_config["Jwt:ExpirationDays"]!))
+        });
+
+        return Ok(new { userId = user.Id, username = user.Username, email = user.Email });
+    }
+
+    // POST /auth/logout
+    [HttpPost("logout")]
+    public IActionResult Logout()
+    {
+        Response.Cookies.Delete("auth_token");
+        return NoContent();
     }
 }
