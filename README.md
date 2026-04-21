@@ -11,7 +11,6 @@
 
    ```
    git clone https://github.com/Pr3DaSniP/GameTrackr-API.git
-   cd GameTrackr.API
    ```
 
 2. Restore dependencies:
@@ -20,10 +19,19 @@
    dotnet restore
    ```
 
-3. Build the project:
+3. Configure the development settings:
+   - Copy `appsettings.Development.json.example` to `appsettings.Development.json`
    ```
-   dotnet build
+   cp appsettings.Development.json.example appsettings.Development.json
    ```
+
+   - Update the credentials in `appsettings.Development.json` to match your configuration.
+   IGDB API credentials can be obtained from [IGDB Developer Portal](https://api.igdb.com/).
+   JWT secret key can be any random string.
+   ```
+   [Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Maximum 256 }))
+   ```
+
 
 ## Database Setup
 
