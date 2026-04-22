@@ -21,17 +21,23 @@
 
 3. Configure the development settings:
    - Copy `appsettings.Development.json.example` to `appsettings.Development.json`
+
    ```
    cp appsettings.Development.json.example appsettings.Development.json
    ```
 
    - Update the credentials in `appsettings.Development.json` to match your configuration.
-   IGDB API credentials can be obtained from [IGDB Developer Portal](https://api.igdb.com/).
-   JWT secret key can be any random string.
+     IGDB API credentials can be obtained from [IGDB Developer Portal](https://api.igdb.com/).
+     JWT secret key can be any random string.
+
    ```
    [Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Maximum 256 }))
    ```
 
+4. Accept the certificate for HTTPS development:
+   ```
+   dotnet dev-certs https --trust
+   ```
 
 ## Database Setup
 
@@ -43,15 +49,30 @@
 
 2. Generate and apply migrations:
    - If migration files already exist in the repository after being created on another PC, you can simply run:
+
    ```
    dotnet ef database update
    ```
 
    - If you need to create or modify a migration locally, first add a new migration then update the database:
+
    ```
    dotnet ef migrations add InitialCreate
    dotnet ef database update
    ```
+
+3. (Optional) Seed the database
+   - Create a new account by sending a POST request to `/auth/register` with the following JSON body:
+
+   ```json
+   {
+     "username": "testuser",
+     "email": "testuser@example.com",
+     "password": "Password123!"
+   }
+   ```
+
+   - Run the `seed-games.ps1` script to populate the database with initial game data.
 
 ## Running the Application
 
