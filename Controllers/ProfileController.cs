@@ -47,7 +47,7 @@ public class ProfileController(
 
         return Ok(new ProfileDto(
             user.Id,
-            user.Username,
+            user.DisplayUsername,
             user.Email,
             user.AvatarUrl,
             user.CreatedAt,
@@ -68,12 +68,15 @@ public class ProfileController(
         if (user is null) return NotFound();
 
         // Check username uniqueness
-        if (request.Username is not null && request.Username != user.Username)
+        if (request.Username is not null && request.Username.ToLower() != user.Username)
         {
             var taken = await db.Users
                 .AnyAsync(u => u.Username == request.Username.ToLower() && u.Id != userId);
+
             if (taken) return Conflict("Username already taken.");
+
             user.Username = request.Username.ToLower();
+            user.DisplayUsername = request.Username;
         }
 
         if (request.AvatarUrl is not null)

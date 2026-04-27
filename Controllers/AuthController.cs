@@ -42,6 +42,7 @@ public class AuthController(
             Id = Guid.NewGuid(),
             Email = request.Email.ToLower(),
             Username = request.Username.ToLower(),
+            DisplayUsername = request.Username,
             PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.Password),
             CreatedAt = DateTime.UtcNow
         };
@@ -60,7 +61,7 @@ public class AuthController(
                 double.Parse(_config["Jwt:ExpirationDays"]!))
         });
 
-        return Ok(new { userId = user.Id, username = user.Username, email = user.Email });
+        return Ok(new { userId = user.Id, email = user.Email, username = user.DisplayUsername });
     }
 
     // POST /auth/login
@@ -88,7 +89,7 @@ public class AuthController(
                 double.Parse(_config["Jwt:ExpirationDays"]!))
         });
 
-        return Ok(new { userId = user.Id, username = user.Username, email = user.Email });
+        return Ok(new { userId = user.Id, email = user.Email, username = user.DisplayUsername });
     }
 
     // POST /auth/logout

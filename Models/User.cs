@@ -6,7 +6,7 @@ public class User
 
     public string Email { get; set; } = null!;
     public string Username { get; set; } = null!;
-
+    public string DisplayUsername { get; set; } = null!;
     public string? PasswordHash { get; set; }
     public string? AvatarUrl { get; set; }
 
