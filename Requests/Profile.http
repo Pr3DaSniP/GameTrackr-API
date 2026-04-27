@@ -1,0 +1,26 @@
+### Get profile
+GET {{host}}/profile
+
+### Update profile
+PUT {{host}}/profile
+Content-Type: application/json
+
+{
+  "username": "newusername",
+  "avatarUrl": "https://api.dicebear.com/7.x/avataaars/svg?seed=testuser"
+}
+
+### Update password
+PUT {{host}}/profile/password
+Content-Type: application/json
+
+{
+  "currentPassword": "Password123!",
+  "newPassword": "NewPassword123!"
+}
+
+### Get favorites
+GET {{host}}/profile/favorites
+
+### Get recent
+GET {{host}}/profile/recent
