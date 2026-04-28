@@ -5,6 +5,7 @@ public record ProfileDto(
     string Username,
     string Email,
     string? AvatarUrl,
+    string? SteamId,
     DateTime CreatedAt,
     ProfileStatsDto Stats
 );

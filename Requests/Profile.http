@@ -24,3 +24,6 @@ GET {{host}}/profile/favorites
 
 ### Get recent
 GET {{host}}/profile/recent
+
+### Delete account
+DELETE {{host}}/profile/me

@@ -61,15 +61,34 @@ public class UserGamesController(
 
         if (game is null)
         {
-            game = new Game
+            // Check if a Steam version of this game already exists
+            var steamAppId = request.SteamAppId;
+            if (steamAppId.HasValue)
             {
-                Id = Guid.NewGuid(),
-                IgdbId = request.IgdbId,
-                Title = request.Title,
-                CoverUrl = request.CoverUrl,
-                ReleasedAt = request.ReleasedAt
-            };
-            db.Games.Add(game);
+                var steamGame = await db.Games
+                    .FirstOrDefaultAsync(g => g.SteamAppId == steamAppId);
+
+                if (steamGame is not null)
+                {
+                    // Link IgdbId to existing Steam game instead of creating a duplicate
+                    steamGame.IgdbId = request.IgdbId;
+                    game = steamGame;
+                }
+            }
+
+            if (game is null)
+            {
+                game = new Game
+                {
+                    Id = Guid.NewGuid(),
+                    IgdbId = request.IgdbId,
+                    SteamAppId = request.SteamAppId,
+                    Title = request.Title,
+                    CoverUrl = request.CoverUrl,
+                    ReleasedAt = request.ReleasedAt
+                };
+                db.Games.Add(game);
+            }
         }
 
         var alreadyExists = await db.UserGames

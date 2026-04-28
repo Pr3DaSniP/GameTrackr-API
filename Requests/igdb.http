@@ -12,3 +12,6 @@ GET {{host}}/igdb/search?query=zelda
 ### Search games - cache test (send twice, second should be faster)
 GET {{host}}/igdb/search?query=mario
 Authorization: Bearer {{token}}
+
+### Search IGDB
+GET {{host}}/igdb/search?query=schedule+1

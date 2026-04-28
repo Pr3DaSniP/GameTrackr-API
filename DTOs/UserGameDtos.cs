@@ -3,7 +3,8 @@ using GameTrackr.API.Models;
 namespace GameTrackr.API.DTOs;
 
 public record AddUserGameRequest(
-    int IgdbId,
+    int? IgdbId,
+    int? SteamAppId,
     string Title,
     string? CoverUrl,
     DateTime? ReleasedAt,

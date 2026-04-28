@@ -71,7 +71,7 @@ public class IgdbService(
 
         var body = $"""
             search "{query}";
-            fields id, name, cover.image_id, rating, first_release_date;
+            fields id, name, cover.image_id, rating, first_release_date, external_games.uid, external_games.category;
             where version_parent = null;
             limit 10;
             """;
@@ -84,27 +84,65 @@ public class IgdbService(
 
         var json = await response.Content.ReadAsStringAsync();
 
+        // Log json 
+        logger.LogInformation("IGDB search response for query '{Query}': {Json}", query, json);
+
         var games = JsonSerializer.Deserialize<List<IgdbGameDto>>(json,
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
 
         if (games is null)
             return [];
 
-        var results = games.Select(g => new GameSearchResultDto(
-            IgdbId: g.Id,
-            Title: g.Name,
-            CoverUrl: g.Cover is not null
-                ? $"https://images.igdb.com/igdb/image/upload/t_cover_big/{g.Cover.ImageId}.jpg"
-                : null,
-            ReleasedAt: g.FirstReleaseDate is not null
-                ? DateTimeOffset.FromUnixTimeSeconds(g.FirstReleaseDate.Value).UtcDateTime
-                : null,
-            Rating: g.Rating
-        )).ToList();
+        var results = games.Select(g => {
+            var steamAppId = g.ExternalGames?
+                .FirstOrDefault(e => e.Category == 1)?.Uid;
+
+            return new GameSearchResultDto(
+                IgdbId:    g.Id,
+                Title:     g.Name,
+                CoverUrl:  g.Cover is not null
+                    ? $"https://images.igdb.com/igdb/image/upload/t_cover_big/{g.Cover.ImageId}.jpg"
+                    : null,
+                ReleasedAt: g.FirstReleaseDate is not null
+                    ? DateTimeOffset.FromUnixTimeSeconds(g.FirstReleaseDate.Value).UtcDateTime
+                    : null,
+                Rating:    g.Rating,
+                SteamAppId: steamAppId is not null ? int.Parse(steamAppId) : null
+            );
+        }).ToList();
 
         cache.Set(cacheKey, results, TimeSpan.FromMinutes(10));
 
         return results;
+    }
+
+    public async Task<IgdbGameDto?> GetGameBySteamAppIdAsync(int steamAppId)
+    {
+        var token = await GetAccessTokenAsync();
+        var clientId = config["Igdb:ClientId"]!;
+
+        var client = httpClientFactory.CreateClient();
+        client.DefaultRequestHeaders.Add("Client-ID", clientId);
+        client.DefaultRequestHeaders.Add("Authorization", $"Bearer {token}");
+
+        var body = $"""
+            fields id, name, cover.image_id, rating, first_release_date;
+            where external_games.uid = "{steamAppId}" & external_games.category = 1;
+            limit 1;
+            """;
+
+        var response = await client.PostAsync(
+            "https://api.igdb.com/v4/games",
+            new StringContent(body, Encoding.UTF8, "text/plain"));
+
+        if (!response.IsSuccessStatusCode) return null;
+
+        var json = await response.Content.ReadAsStringAsync();
+        var games = JsonSerializer.Deserialize<List<IgdbGameDto>>(json,
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+        return games?.FirstOrDefault();
     }
 
     // Internal record for Twitch token deserialization

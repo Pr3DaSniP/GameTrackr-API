@@ -9,7 +9,7 @@ public record AddGameRequest(
 
 public record GameDto(
     Guid Id,
-    int IgdbId,
+    int? IgdbId,
     string Title,
     string? CoverUrl,
     DateTime? ReleasedAt

@@ -26,11 +26,14 @@ namespace GameTrackr.API.Migrations
                     b.Property<string>("CoverUrl")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("IgdbId")
+                    b.Property<int?>("IgdbId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("ReleasedAt")
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("SteamAppId")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Title")
                         .IsRequired()
@@ -39,7 +42,8 @@ namespace GameTrackr.API.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("IgdbId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[IgdbId] IS NOT NULL");
 
                     b.ToTable("Games");
                 });
@@ -112,6 +116,9 @@ namespace GameTrackr.API.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("PasswordHash")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SteamId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Username")

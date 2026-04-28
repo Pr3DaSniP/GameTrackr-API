@@ -11,5 +11,8 @@
   "Igdb": {
     "ClientId": "your-twitch-client-id",
     "ClientSecret": "your-twitch-client-secret"
+  },
+  "Steam": {
+    "ApiKey": "your-steam-api-key"
   }
 }

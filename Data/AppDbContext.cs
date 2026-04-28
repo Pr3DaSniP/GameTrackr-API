@@ -22,7 +22,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         // Rapid lookup by IgdbId
         b.Entity<Game>()
             .HasIndex(x => x.IgdbId)
-            .IsUnique();
+            .IsUnique()
+            .HasFilter("[IgdbId] IS NOT NULL");
 
         // Save the status as text ("Playing") instead of number (1)
         b.Entity<UserGame>()
@@ -33,5 +34,20 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         b.Entity<UserGame>()
             .Property(x => x.UpdatedAt)
             .HasDefaultValueSql("CURRENT_TIMESTAMP");
+
+        b.Entity<User>()
+            .HasMany(u => u.Library)
+            .WithOne(ug => ug.User)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        b.Entity<User>()
+            .HasMany(u => u.OAuthProviders)
+            .WithOne(o => o.User)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        b.Entity<User>()
+            .HasMany(u => u.Lists)
+            .WithOne(l => l.User)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

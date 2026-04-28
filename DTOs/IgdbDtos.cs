@@ -7,7 +7,13 @@ public record IgdbGameDto(
     [property: JsonPropertyName("name")] string Name,
     [property: JsonPropertyName("cover")] IgdbCoverDto? Cover,
     [property: JsonPropertyName("rating")] double? Rating,
-    [property: JsonPropertyName("first_release_date")] int? FirstReleaseDate
+    [property: JsonPropertyName("first_release_date")] int? FirstReleaseDate,
+    [property: JsonPropertyName("external_games")] List<IgdbExternalGame>? ExternalGames
+);
+
+public record IgdbExternalGame(
+    [property: JsonPropertyName("uid")] string Uid,
+    [property: JsonPropertyName("category")] int Category  // 1 = Steam
 );
 
 public record IgdbCoverDto(
@@ -16,6 +22,7 @@ public record IgdbCoverDto(
 
 public record GameSearchResultDto(
     int IgdbId,
+    int? SteamAppId,
     string Title,
     string? CoverUrl,
     DateTime? ReleasedAt,

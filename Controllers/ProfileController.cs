@@ -50,6 +50,7 @@ public class ProfileController(
             user.DisplayUsername,
             user.Email,
             user.AvatarUrl,
+            user.SteamId,
             user.CreatedAt,
             stats
         ));
@@ -147,5 +148,22 @@ public class ProfileController(
             .ToListAsync();
 
         return Ok(recent);
+    }
+
+    // DELETE /profile/me
+    [HttpDelete("me")]
+    public async Task<IActionResult> DeleteAccount()
+    {
+        var userId = currentUser.GetRequiredUserId();
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+        if (user is null) return NotFound();
+
+        db.Users.Remove(user);
+        await db.SaveChangesAsync();
+
+        // Clear the auth cookie
+        Response.Cookies.Delete("auth_token");
+
+        return NoContent();
     }
 }

@@ -1,0 +1,19 @@
+### Connect Steam account
+POST {{host}}/steam/connect
+Content-Type: application/json
+
+{
+  "steamId": "<STEAM_ID>",
+}
+
+### Get Steam games
+GET {{host}}/steam/games
+
+### Import Steam games to library
+POST {{host}}/steam/import
+
+### Get achievements for a game (replace appId)
+GET {{host}}/steam/achievements/570
+
+### Disconnect Steam
+DELETE {{host}}/steam/disconnect

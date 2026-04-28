@@ -27,6 +27,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<Program>();
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpClient();
 builder.Services.AddScoped<IgdbService>();
+builder.Services.AddScoped<SteamService>();
 
 
 // JWT

@@ -9,6 +9,7 @@ public class User
     public string DisplayUsername { get; set; } = null!;
     public string? PasswordHash { get; set; }
     public string? AvatarUrl { get; set; }
+    public string? SteamId { get; set; }
 
     public DateTime CreatedAt { get; set; }
 
