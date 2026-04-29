@@ -39,7 +39,9 @@ public class UserGamesController(
                 ug.Notes,
                 ug.StartedAt,
                 ug.CompletedAt,
-                ug.UpdatedAt
+                ug.UpdatedAt,
+                ug.Game.SteamAppId,
+                ug.Game.IgdbId
             ))
             .ToListAsync();
 
@@ -125,7 +127,9 @@ public class UserGamesController(
             userGame.Notes,
             userGame.StartedAt,
             userGame.CompletedAt,
-            userGame.UpdatedAt
+            userGame.UpdatedAt,
+            game.SteamAppId,
+            game.IgdbId
         );
 
         return CreatedAtAction(nameof(GetLibrary), dto);
@@ -174,7 +178,9 @@ public class UserGamesController(
             userGame.Notes,
             userGame.StartedAt,
             userGame.CompletedAt,
-            userGame.UpdatedAt
+            userGame.UpdatedAt,
+            userGame.Game.SteamAppId,
+            userGame.Game.IgdbId
         ));
     }
 

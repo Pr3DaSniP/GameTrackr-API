@@ -13,7 +13,7 @@ GET {{host}}/steam/games
 POST {{host}}/steam/import
 
 ### Get achievements for a game (replace appId)
-GET {{host}}/steam/achievements/570
+GET {{host}}/steam/achievements/49520
 
 ### Disconnect Steam
 DELETE {{host}}/steam/disconnect

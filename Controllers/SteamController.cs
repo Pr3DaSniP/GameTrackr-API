@@ -61,6 +61,20 @@ public class SteamController(
         return NoContent();
     }
 
+    // DELETE /steam/achievements/{appId}/cache
+    [HttpDelete("achievements/{appId}/cache")]
+    public async Task<IActionResult> RefreshAchievements(int appId)
+    {
+        var userId = currentUser.GetRequiredUserId();
+        var user = await db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+
+        if (user?.SteamId is null)
+            return BadRequest("No Steam account linked.");
+
+        steamService.InvalidateAchievementsCache(user.SteamId, appId);
+        return NoContent();
+    }
+
     // GET /steam/games
     // Returns the user's Steam library
     [HttpGet("games")]

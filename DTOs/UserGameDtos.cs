@@ -36,5 +36,7 @@ public record UserGameDto(
     string? Notes,
     DateTime? StartedAt,
     DateTime? CompletedAt,
-    DateTime UpdatedAt
+    DateTime UpdatedAt,
+    int? SteamAppId,
+    int? IgdbId
 );

@@ -124,7 +124,7 @@ public class ProfileController(
             .Select(ug => new UserGameDto(
                 ug.Id, ug.GameId, ug.Game.Title, ug.Game.CoverUrl,
                 ug.Status, ug.Rating, ug.PlaytimeMinutes,
-                ug.Notes, ug.StartedAt, ug.CompletedAt, ug.UpdatedAt))
+                ug.Notes, ug.StartedAt, ug.CompletedAt, ug.UpdatedAt, ug.Game.SteamAppId, ug.Game.IgdbId))
             .ToListAsync();
 
         return Ok(favorites);
@@ -144,7 +144,7 @@ public class ProfileController(
             .Select(ug => new UserGameDto(
                 ug.Id, ug.GameId, ug.Game.Title, ug.Game.CoverUrl,
                 ug.Status, ug.Rating, ug.PlaytimeMinutes,
-                ug.Notes, ug.StartedAt, ug.CompletedAt, ug.UpdatedAt))
+                ug.Notes, ug.StartedAt, ug.CompletedAt, ug.UpdatedAt, ug.Game.SteamAppId, ug.Game.IgdbId))
             .ToListAsync();
 
         return Ok(recent);

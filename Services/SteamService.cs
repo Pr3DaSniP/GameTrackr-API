@@ -38,6 +38,12 @@ public class SteamService(
         return games;
     }
 
+    public void InvalidateAchievementsCache(string steamId, int appId)
+    {
+        var cacheKey = $"steam_achievements_{steamId}_{appId}";
+        cache.Remove(cacheKey);
+    }
+
     // Get achievements for a specific game
     public async Task<List<SteamAchievement>> GetAchievementsAsync(string steamId, int appId)
     {
