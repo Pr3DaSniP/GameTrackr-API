@@ -6,7 +6,7 @@
     "ExpirationDays": 7
   },
   "ConnectionStrings": {
-    "Default": "Data Source=gametracker.db"
+    "Default": "Host=localhost;Port=5432;Database=gametrackr;Username=postgres;Password=postgres"
   },
   "Igdb": {
     "ClientId": "your-twitch-client-id",
