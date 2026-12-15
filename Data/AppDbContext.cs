@@ -22,8 +22,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         // Rapid lookup by IgdbId
         b.Entity<Game>()
             .HasIndex(x => x.IgdbId)
-            .IsUnique()
-            .HasFilter("[IgdbId] IS NOT NULL");
+            .IsUnique();
 
         // Save the status as text ("Playing") instead of number (1)
         b.Entity<UserGame>()
